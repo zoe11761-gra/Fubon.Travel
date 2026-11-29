@@ -282,6 +282,9 @@ footer{text-align:center;font-size:11.5px;color:#111;padding:20px 18px 0;line-he
   .xs-hide{display:none}
   .card .t{font-size:13px}
 }
+.nav .mini .oneline{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;color:var(--muted)}
+.nav .mini b.inl{display:inline;font-size:17px;font-weight:900}
+@media (max-width:400px){.nav .mini b.inl{font-size:15px}}
 @media print{.nav,.steps,header.top{display:none}.page{display:block!important}}
 </style>
 </head>
@@ -406,7 +409,7 @@ footer{text-align:center;font-size:11.5px;color:#111;padding:20px 18px 0;line-he
 </main>
 
 <div class="nav"><div class="wrap">
-  <button class="btn" id="prevBtn" style="background:var(--paper);color:var(--ink);visibility:hidden">上一步</button>
+  <button class="btn" id="prevBtn" style="background:var(--paper);color:var(--ink);display:none">上一步</button>
   <div class="mini" id="navMini"></div>
   <button class="btn pri" id="nextBtn">開始試算</button>
 </div></div>
@@ -889,8 +892,8 @@ function refresh(){
   if(S.page===3)renderQuote();
   if(S.page===4)renderIns();
   const t=totalOf();
-  $('#navMini').innerHTML=S.page===1?(S.ver?`已選 <b>${VER_TITLE[S.ver]}</b>`:'請先選擇方案'):(t===null?'<b>請洽業務</b>天數超出費率表':`<b>${NT(t)}</b>${d}天<span class="xs-hide">・${VER_TITLE[S.ver]}</span>`);
-  $('#prevBtn').style.visibility=S.page===1?'hidden':'visible';
+  $('#navMini').innerHTML=S.page===1?(S.ver?`<span class="oneline">已選　<b class="inl" style="color:${S.ver==='in'?'var(--coral)':'var(--accent)'}">${VER_TITLE[S.ver]}</b></span>`:'請先選擇方案'):(t===null?'<b>請洽業務</b>天數超出費率表':`<b>${NT(t)}</b>${d}天<span class="xs-hide">・${VER_TITLE[S.ver]}</span>`);
+  $('#prevBtn').style.display=S.page===1?'none':'';
   $('#nextBtn').textContent=NEXT[S.page];
 }
 
