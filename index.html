@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="富邦旅綜報價">
+<meta name="theme-color" content="#0b2545">
+<title>富邦新快樂旅綜+ 自助報價試算</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b2545;        /* 深藍墨色（主底） */
+  --ink2:#13315c;
+  --accent:#1c8fd6;     /* 富邦藍（主強調色，可改） */
+  --accent-soft:#e3f2fc;
+  --coral:#e5566f;      /* 含法定傳染病版強調 */
+  --gold:#f2b84b;
+  --paper:#f5f8fc;
+  --line:#d9e2ee;
+  --text:#1d2b3a;
+  --muted:#6b7a8c;
+  --r:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Noto Sans TC',-apple-system,'PingFang TC',sans-serif;background:var(--paper);color:var(--text);line-height:1.6;padding-bottom:96px}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+
+/* ── 頂部 ── */
+header.top{background:linear-gradient(135deg,var(--ink) 0%,var(--ink2) 70%,#1b4f86 100%);color:#fff;position:relative;overflow:hidden}
+header.top::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(28,143,214,.45),transparent 70%)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 14px;position:relative;z-index:1}
+.brand small{display:block;font-size:11px;letter-spacing:.22em;color:rgba(255,255,255,.6)}
+.brand b{font-family:'Noto Serif TC',serif;font-size:22px;letter-spacing:.04em}
+.brand b span{color:var(--gold)}
+.brand .tagline{margin-top:4px;font-size:13px;color:rgba(255,255,255,.78);letter-spacing:.03em}
+.mbr{display:none}
+.ver{font-size:11px;border:1px solid rgba(255,255,255,.35);padding:3px 10px;border-radius:99px;white-space:nowrap}
+.steps{display:flex;gap:6px;padding:0 0 14px;position:relative;z-index:1}
+.steps button{flex:1;border:0;background:rgba(255,255,255,.08);color:rgba(255,255,255,.65);padding:9px 4px;border-radius:10px;font-size:13px;cursor:pointer;transition:.2s}
+.steps button i{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.15);font-size:11px;margin-right:5px}
+.steps button.on{background:#fff;color:var(--ink);font-weight:700}
+.steps button.on i{background:var(--accent);color:#fff}
+
+.page{display:none;padding:22px 0 10px;animation:fade .3s}
+.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+
+h2.sec{font-family:'Noto Serif TC',serif;font-size:21px;color:var(--ink);display:flex;align-items:center;gap:10px;margin:8px 0 14px}
+h2.sec .tag{font-family:'Noto Sans TC';font-size:11px;letter-spacing:.15em;background:var(--accent);color:#fff;padding:2px 9px;border-radius:6px}
+
+/* ── 第1頁 ── */
+.hero{background:#fff;border-radius:var(--r);padding:22px 22px 18px;border:1px solid var(--line);display:grid;grid-template-columns:1.3fr 1fr;gap:18px;align-items:center}
+.hero h1{font-family:'Noto Serif TC',serif;font-size:32px;line-height:1.25;color:var(--ink)}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.sub{color:var(--muted);margin-top:6px;font-size:15px}
+.hero ul{list-style:none;display:grid;gap:8px}
+.hero li{background:var(--accent-soft);border-radius:10px;padding:9px 12px;font-size:14px;font-weight:500;color:var(--ink)}
+.hero li b{color:var(--accent)}
+.hero li.c b{color:var(--coral)}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 14px;margin-top:26px}
+.card{position:relative;background:var(--ink);color:#fff;border-radius:14px;padding:18px 14px 14px 20px;cursor:pointer;transition:transform .15s,box-shadow .15s;min-height:118px}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(11,37,69,.25)}
+.card .no{position:absolute;left:-12px;top:-12px;width:33px;height:33px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px;border:3px solid var(--paper)}
+.card .t{display:flex;align-items:center;gap:7px;font-weight:700;font-size:17px}
+.card .t span{font-size:22px}
+.card .d{font-size:13px;color:rgba(255,255,255,.72);margin-top:6px}
+.card .d b{color:var(--gold);font-weight:700}
+.card .more{position:absolute;right:12px;bottom:10px;font-size:11px;color:rgba(255,255,255,.45)}
+
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.plan{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.plan h3{font-size:16px;color:var(--ink);margin-bottom:6px}
+.plan h3 small{font-weight:400;color:var(--muted);font-size:12px;margin-left:6px}
+.plan ul{padding-left:18px;font-size:14px;color:#3a4a5c}
+.plan.p2{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+
+/* ── 表單元件 ── */
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:16px}
+.panel h3{font-size:15px;color:var(--ink);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.panel h3 .n{width:22px;height:22px;border-radius:6px;background:var(--ink);color:#fff;font-size:12px;display:grid;place-items:center}
+.row{display:grid;gap:12px}
+.r2{grid-template-columns:1fr 1fr}.r3{grid-template-columns:repeat(3,1fr)}.r4{grid-template-columns:repeat(4,1fr)}
+label.f{display:block;font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:500}
+.in,select.in{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;font-size:15px;outline:none;transition:border .15s;appearance:none;-webkit-appearance:none}
+select.in{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px}
+.in:focus{border-color:var(--accent)}
+.in.bad{border-color:var(--coral);background:#fff6f7}
+.in:disabled{background:#eef2f7;color:var(--muted)}
+.hint{font-size:12px;color:var(--muted);margin-top:6px}
+.daysBadge{display:inline-block;background:var(--ink);color:#fff;border-radius:8px;padding:2px 10px;font-weight:700;margin-left:4px}
+.warn{color:var(--coral);font-weight:700}
+
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.seg button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px 10px;cursor:pointer;text-align:left;transition:.15s}
+.seg button b{display:block;font-size:15px;color:var(--ink)}
+.seg button small{font-size:12px;color:var(--muted)}
+.seg button.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.seg.cv button.on{border-color:var(--coral);background:#fdeef1;box-shadow:inset 0 0 0 1px var(--coral)}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 12px;font-size:13px;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.grp{border:1.5px dashed var(--line);border-radius:14px;padding:14px;margin-bottom:12px;position:relative}
+.grp .gh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.grp .gh b{color:var(--ink)}
+.grp .del{border:0;background:#fdeef1;color:var(--coral);border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer}
+.chk{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;font-size:14px;height:46px}
+.chk input{width:18px;height:18px;accent-color:var(--accent)}
+.chk.dis{opacity:.45;cursor:not-allowed}
+.gprice{margin-top:10px;font-size:13px;color:var(--muted)}
+.gprice b{color:var(--ink);font-size:16px}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;font-size:15px}
+.btn.ghost{background:#fff;border:1.5px dashed var(--accent);color:var(--accent);width:100%}
+.btn.pri{background:var(--accent);color:#fff}
+.btn.dark{background:var(--ink);color:#fff}
+
+/* ── 第3頁 ── */
+.qtop{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.box{background:var(--ink);color:#fff;border-radius:var(--r);padding:18px 20px}
+.box .lb{font-size:11px;color:rgba(242,184,75,.85);letter-spacing:.08em;margin-bottom:8px}
+.pl{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.15);gap:10px}
+.pl:last-child{border-bottom:0}
+.pl .k{font-size:13px;color:rgba(255,255,255,.75)}
+.pl .v{font-size:20px;font-weight:900;white-space:nowrap}
+.pl .v small{font-size:12px;font-weight:400;color:rgba(255,255,255,.6)}
+.total{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.3);display:flex;justify-content:space-between;align-items:baseline}
+.total .v{font-size:26px;color:var(--gold);font-weight:900}
+.acts{display:grid;gap:12px}
+.act{border-radius:var(--r);border:0;cursor:pointer;padding:16px;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px}
+.act.a1{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.act.a2{background:var(--accent);color:#fff}
+.trip{grid-column:1/-1;background:var(--ink2);color:#fff;border-radius:var(--r);padding:14px 20px;font-size:14px}
+.trip .ln{display:flex;flex-wrap:wrap;gap:6px 18px}
+.trip .ln b{color:var(--gold)}
+.trip .gl{margin-top:6px;color:rgba(255,255,255,.8);font-size:13px}
+
+.btab{background:#fff;border:1px solid var(--line);border-radius:var(--r);margin-top:16px;overflow:hidden}
+.btab h4{background:var(--accent-soft);color:var(--ink);padding:10px 16px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.btab h4 small{font-weight:400;color:var(--muted);font-size:12px}
+.tscroll{overflow-x:auto}
+table.bt{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed}
+table.bt th,table.bt td{padding:9px 12px;border-bottom:1px solid #edf1f6;text-align:center}
+table.bt th{background:#fafcfe;color:var(--ink);font-weight:700;font-size:12.5px}
+table.bt td:first-child,table.bt th:first-child{text-align:left;position:sticky;left:0;background:#fff}
+table.bt th:first-child{background:#fafcfe}
+table.bt td.v{font-weight:700;color:var(--ink)}
+table.bt td .q{font-size:11px;color:var(--muted);display:block;font-weight:400}
+.qi{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--accent);color:#fff;font-size:10px;margin-left:4px;cursor:pointer;vertical-align:1px}
+.note{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.7}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:var(--r);padding:40px;text-align:center;color:var(--muted)}
+
+/* ── 第4頁 ── */
+.person{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;background:#fbfdff}
+.person .ph{font-weight:700;color:var(--ink);margin-bottom:8px;font-size:14px;display:flex;gap:8px;align-items:center}
+.person .ph span{font-size:11px;background:var(--ink);color:#fff;border-radius:6px;padding:1px 8px;font-weight:500}
+.req::after{content:" *";color:var(--coral)}
+
+/* ── 底部導覽 ── */
+.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);z-index:20;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.nav .wrap{display:flex;gap:10px;align-items:center}
+.nav .mini{flex:1;font-size:12px;color:var(--muted);line-height:1.3}
+.nav .mini b{display:block;font-size:17px;color:var(--ink)}
+.nav .btn{min-width:110px}
+
+/* ── 彈窗 ── */
+.mask{position:fixed;inset:0;background:rgba(11,37,69,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:18px}
+.mask.on{display:flex}
+.modal{background:#fff;border-radius:18px;max-width:560px;width:100%;max-height:84vh;overflow:auto;padding:22px 22px 18px;position:relative}
+.modal h3{font-family:'Noto Serif TC',serif;color:var(--ink);font-size:20px;margin-bottom:4px;padding-right:30px}
+.modal .x{position:absolute;right:14px;top:12px;border:0;background:var(--paper);width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer}
+.modal .lead{color:var(--muted);font-size:13px;margin-bottom:12px}
+.modal .it{border-left:3px solid var(--accent);background:var(--paper);padding:10px 12px;border-radius:0 10px 10px 0;margin-bottom:9px;font-size:14px}
+.modal .it b{display:block;color:var(--ink);margin-bottom:2px}
+.modal .it .s{font-size:12px;color:var(--coral);margin-top:3px}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;z-index:60;opacity:0;transition:.25s;pointer-events:none}
+.toast.on{opacity:1}
+
+footer{text-align:center;font-size:11.5px;color:#111;padding:20px 18px 0;line-height:1.7}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;padding:18px}
+  .hero h1{font-size:26px}
+  .plans,.qtop{grid-template-columns:1fr}
+  .r3,.r4{grid-template-columns:1fr 1fr}
+  .steps button{font-size:11.5px;padding:8px 2px}
+  .steps button i{display:none}
+}
+@media (max-width:480px){
+  .wrap{padding:0 14px}
+  .brand b{font-size:18px}
+  .cards{grid-template-columns:repeat(3,1fr);gap:16px 8px}
+  .card{padding:16px 6px 10px 9px;min-height:104px}
+  .card .t{flex-direction:column;align-items:flex-start;gap:2px;font-size:13.5px;line-height:1.3}
+  .card .t span{font-size:19px}
+  .card .d{font-size:11px;line-height:1.45}
+  .card .more{display:none}
+  .card .no{width:28px;height:28px;left:-9px;top:-11px;font-size:11px}
+  .seg{grid-auto-flow:row}
+  .r2{grid-template-columns:1fr}
+  .pl .v{font-size:18px}
+}
+
+/* ── 方案選擇 ── */
+.vers{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.vc{position:relative;text-align:left;border:2px solid var(--line);background:#fff;border-radius:18px;padding:18px 18px 16px;cursor:pointer;transition:.18s}
+.vc:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(11,37,69,.12)}
+.vc .vt{font-size:12px;letter-spacing:.12em;font-weight:700;color:var(--accent)}
+.vc.in .vt{color:var(--coral)}
+.vc h3{font-family:'Noto Serif TC',serif;font-size:21px;color:var(--ink);margin:2px 0 6px}
+.vc .pill{display:inline-block;font-size:13px;font-weight:700;padding:3px 12px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.vc.in .pill{background:#fdeef1;color:var(--coral)}
+.vc ul{list-style:none;margin-top:10px;font-size:14px;color:#3a4a5c;display:grid;gap:3px}
+.vc ul li::before{content:"✓ ";color:var(--accent);font-weight:700}
+.vc.in ul li::before{color:var(--coral)}
+.vc .eg{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted)}
+.vc .eg b{font-size:18px;color:var(--ink)}
+.vc .ck{position:absolute;right:14px;top:14px;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;color:transparent;font-weight:900}
+.vc.on{border-color:var(--accent);background:linear-gradient(180deg,#fff,var(--accent-soft));box-shadow:0 0 0 3px rgba(28,143,214,.15)}
+.vc.on .ck{background:var(--accent);border-color:var(--accent);color:#fff}
+.vc.in.on{border-color:var(--coral);background:linear-gradient(180deg,#fff,#fdeef1);box-shadow:0 0 0 3px rgba(229,86,111,.15)}
+.vc.in.on .ck{background:var(--coral);border-color:var(--coral)}
+.diff{background:#fff;border:1px solid var(--line);border-radius:16px;margin-top:14px;overflow:hidden}
+.diff table{width:100%;border-collapse:collapse;font-size:14px}
+.diff th,.diff td{padding:10px 12px;border-bottom:1px solid #edf1f6;text-align:center}
+.diff th{background:var(--ink);color:#fff;font-weight:700;font-size:13px}
+.diff th.a{background:var(--accent)}.diff th.c{background:var(--coral)}
+.diff td:first-child{text-align:left;font-weight:700;color:var(--ink);background:#fafcfe;width:30%}
+.diff tr.key td{background:#fff8e8}
+.diff tr.key td:first-child{background:#fff1cf}
+.diff .same{color:var(--muted)}
+.diff .yes{color:var(--coral);font-weight:700}
+.picked{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--accent-soft);border-radius:12px;padding:12px 14px;font-size:14px}
+.picked.in{background:#fdeef1}
+.picked b{color:var(--ink);font-size:16px}
+.picked button{border:1px solid currentColor;background:#fff;color:var(--accent);border-radius:99px;padding:5px 14px;font-size:13px;cursor:pointer;white-space:nowrap}
+.picked.in button{color:var(--coral)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+@media (max-width:760px){.vers{grid-template-columns:1fr}.vc h3{font-size:19px}.diff table{font-size:13px}.diff th,.diff td{padding:9px 8px}}
+.diff tbody.sub tr.sh td{background:var(--ink2);color:#fff;font-weight:700;font-size:13.5px;border-top:3px solid var(--paper)}
+.diff tbody.sub tr.sh td:first-child{background:var(--ink);color:#fff}
+.diff tr.sh small{display:block;font-weight:400;font-size:11.5px;color:rgba(255,255,255,.7)}
+.diff tr.key2 td{background:var(--accent-soft)}
+.diff tr.key2 td:first-child{background:#d3e9f8}
+.hero2{margin-bottom:22px}
+.hero2 h1{font-family:'Noto Serif TC',serif;font-size:32px;line-height:1.25;color:var(--ink)}
+.hero2 h1 em{font-style:normal;color:var(--accent)}
+.hero2 .sub{color:var(--muted);font-size:15px;margin-top:4px}
+.hero2 .hl{display:flex;align-items:center;gap:8px;margin-top:0;font-family:'Noto Serif TC',serif;font-weight:700;font-size:19px;color:var(--ink)}
+.hero2 .hl .tag{font-family:'Noto Sans TC';font-size:11px;letter-spacing:.15em;background:var(--accent);color:#fff;padding:2px 9px;border-radius:6px}
+.hero2 .hl small{font-family:'Noto Sans TC';font-weight:400;font-size:12px;color:var(--muted)}
+@media (max-width:480px){.person .in{font-size:14px;padding:10px 9px}.person select.in{padding-right:24px;background-position:calc(100% - 13px) 50%,calc(100% - 8px) 50%}.person .sub{padding:10px}.brand small{letter-spacing:.1em;font-size:10px;white-space:nowrap}.brand .tagline{font-size:12px}.mbr{display:inline}.hero2 h1{font-size:25px}.hero2 .sub{font-size:13.5px}}
+.seg button{position:relative}
+.seg .ast{color:#9aa5b1;font-weight:700;margin-right:2px}
+.person .ph{justify-content:space-between}
+.person .ph .l{display:flex;gap:8px;align-items:center}
+.person .same{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--ink);cursor:pointer;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:4px 12px}
+.person .same input,.person .ck2 input{width:16px;height:16px;accent-color:var(--accent)}
+.person .same.on{border-color:var(--accent);background:var(--accent-soft)}
+.person .delp{border:0;background:#fdeef1;color:var(--coral);border-radius:8px;padding:3px 10px;font-size:12px;cursor:pointer}
+.person .sub{margin-top:12px;padding:12px;border-radius:10px;background:#fff;border:1px dashed var(--line)}
+.person .sub .st{font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.person .ck2{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:var(--ink);cursor:pointer;font-weight:500}
+.person input[readonly]{background:#eef2f7;color:var(--muted)}
+/* ── 窄螢幕微調 ── */
+.top-in{position:relative}
+.vc .eg{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:2px 10px}
+.vc .eg b{white-space:nowrap}
+@media (max-width:480px){
+  .top-in{display:block;padding-right:0}
+  .ver{position:absolute;right:0;top:16px;font-size:10px;padding:2px 8px}
+  .brand b{display:block;padding-right:86px}
+}
+@media (max-width:400px){
+  .nav .btn{min-width:92px;padding:11px 12px;font-size:14px}
+  .nav .mini b{font-size:16px}
+  .xs-hide{display:none}
+  .card .t{font-size:13px}
+}
+@media print{.nav,.steps,header.top{display:none}.page{display:block!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="top-in">
+      <div class="brand"><small>FUBON TRAVEL INSURANCE ・ 海外逍遙</small><b>富邦<span>新快樂旅綜+</span> 自助報價</b>
+        <p class="tagline">旅遊平安 ＋ 六大海外不便險 ＋ 旅行綜合保障，<br class="mbr">一張保單安心出國</p></div>
+      <div class="ver">115.10 版費率</div>
+    </div>
+    <nav class="steps" id="steps">
+      <button data-p="1" class="on"><i>1</i>選擇方案</button>
+      <button data-p="2"><i>2</i>投保條件</button>
+      <button data-p="3"><i>3</i>報價結果</button>
+      <button data-p="4"><i>4</i>投保資料</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<!-- ═════════ 第1頁 商品特色 ═════════ -->
+<section class="page on" id="p1">
+  <div class="hero2">
+    <div class="hl"><span class="tag">TOP</span>六大亮點<small>點卡片看說明</small></div>
+  </div>
+  <div class="cards" id="cards"></div>
+
+  <h2 class="sec" style="margin-top:30px"><span class="tag">STEP 1</span>先選擇投保方案</h2>
+  <div class="vers" id="verPick">
+    <button class="vc" data-v="ex"><span class="ck">✓</span>
+      <div class="vt">BASIC</div>
+      <h3>海外逍遙版</h3>
+      <span class="pill">海外突發疾病：不含法定傳染病</span>
+      <ul><li>旅平險＋六大不便險＋綜合保障</li><li>保費較省，預算優先首選</li><li>適合短天數、一般觀光行程</li></ul>
+      <div class="eg" id="egEx"></div>
+    </button>
+    <button class="vc in" data-v="in"><span class="ck">✓</span>
+      <div class="vt">UPGRADE</div>
+      <h3>海外逍遙醫療升級版</h3>
+      <span class="pill">海外突發疾病：含法定傳染病</span>
+      <ul><li>保障內容與逍遙版相同</li><li>海外生病就醫，法定傳染病也理賠</li><li>適合長輩、小孩同行或流行疫病地區</li></ul>
+      <div class="eg" id="egIn"></div>
+    </button>
+  </div>
+  <p class="note">💡 法定傳染病：指《傳染病防治法》第三條所列疾病，例如登革熱、COVID-19、麻疹等。逍遙版遇到這類疾病的海外醫療費用不理賠，醫療升級版則有保障。</p>
+
+</section>
+
+<!-- ═════════ 第2頁 投保條件 ═════════ -->
+<section class="page" id="p2">
+  <h2 class="sec"><span class="tag">STEP 2</span>填寫投保條件</h2>
+  <div class="picked" id="pickedBox" style="margin-bottom:16px"></div>
+
+  <div class="panel">
+    <h3><span class="n">1</span>旅遊日期</h3>
+    <div class="row r4">
+      <div><label class="f">出發日期</label><input type="date" class="in" id="sd"></div>
+      <div><label class="f">出發時間</label><select class="in" id="st"></select></div>
+      <div><label class="f">返回日期</label><input type="date" class="in" id="ed"></div>
+      <div><label class="f">返回時間（同出發時間）</label><select class="in" id="et" disabled></select></div>
+    </div>
+    <p class="hint" id="daysHint">保險期間以 24 小時為一日計算。</p>
+  </div>
+
+  <div class="panel">
+    <h3><span class="n">2</span>旅遊地區</h3>
+    <div class="chips" id="destChips" style="margin:0 0 10px"></div>
+    <input class="in" id="dest" placeholder="可直接輸入，例如：日本">
+    <p class="hint" id="destHint"></p>
+  </div>
+
+  <div class="panel">
+    <h3><span class="n">3</span>選擇計畫</h3>
+    <div class="seg" id="planSeg">
+      <button data-v="p1" class="on"><b><span class="ast">＊</span>計畫一</b><small>國外旅遊適用・醫療 20～100萬</small></button>
+      <button data-v="p2"><b>計畫二</b><small>醫療加值／申根適用・醫療 150萬</small></button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3><span class="n">4</span>被保險人分組</h3>
+    <p class="hint" style="margin:-6px 0 12px">每組代表一種年齡＋方案組合，不同年齡或方案請新增組別。</p>
+    <div id="groups"></div>
+    <button class="btn ghost" id="addGrp">＋ 新增一組</button>
+  </div>
+</section>
+
+<!-- ═════════ 第3頁 報價結果 ═════════ -->
+<section class="page" id="p3">
+  <h2 class="sec"><span class="tag">STEP 3</span>報價結果</h2>
+  <div id="quoteArea"></div>
+</section>
+
+<!-- ═════════ 第4頁 投保資料 ═════════ -->
+<section class="page" id="p4">
+  <h2 class="sec"><span class="tag">STEP 4</span>填寫投保資料</h2>
+  <div class="panel">
+    <h3><span class="n">1</span>要保人</h3>
+    <div class="row r3" id="apBox">
+      <div><label class="f req">姓名</label><input class="in" id="ap_name"></div>
+      <div><label class="f req">身分證字號</label><input class="in" id="ap_id" maxlength="10" style="text-transform:uppercase"></div>
+      <div><label class="f req">出生日期</label><input type="date" class="in" id="ap_bd"></div>
+      <div><label class="f req">手機</label><input class="in" id="ap_tel" inputmode="numeric" maxlength="10"></div>
+      <div><label class="f req">Email</label><input class="in" id="ap_mail" type="email"></div>
+      <div style="grid-column:1/-1"><label class="f req">通訊地址</label><input class="in" id="ap_addr"></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h3><span class="n">2</span>被保險人</h3>
+    <div id="insList"></div>
+    <button class="btn ghost" id="addIns">＋ 增加被保險人</button>
+  </div>
+  <button class="btn pri" id="sendTxt" style="width:100%;padding:15px">📨 傳送投保資料給業務</button>
+  <p class="note" style="text-align:center">投保資料單次單機使用，不會上傳，不會有個資外流的風險。<br>請將投保資料傳給業務，以協助正式投保！</p>
+</section>
+
+<footer>
+  ★ 本內容簡介僅供參考，保險商品一切權利義務悉依保單條款為準，富邦產險保留承保與否之權利。<br>
+  本系統依富邦產險「新快樂旅綜+」115.10 版商品 DM 費率製作，試算結果僅供參考，實際保費與承保內容以富邦產險核保及保單條款為準。
+</footer>
+</main>
+
+<div class="nav"><div class="wrap">
+  <button class="btn" id="prevBtn" style="background:var(--paper);color:var(--ink);visibility:hidden">上一步</button>
+  <div class="mini" id="navMini"></div>
+  <button class="btn pri" id="nextBtn">開始試算</button>
+</div></div>
+
+<div class="mask" id="mask"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const RATES={
+ ex:{p1:{child:[299,321,375,430,457,485,504,527,548],g200:[401,430,494,562,598,637,661,695,722],g300:[474,510,598,688,732,779,810,851,885],g500:[653,703,839,979,1047,1119,1163,1216,1264],r500:[737,793,933,1079,1153,1231,1281,1339,1392],g1000:[1078,1164,1417,1676,1795,1920,1990,2068,2140],r1000:[1118,1207,1462,1724,1846,1974,2046,2127,2201]},
+     p2:{child:[909,987,1195,1407,1508,1613,1672,1735,1793],g200:[1013,1099,1329,1565,1677,1793,1861,1933,1999],g300:[1044,1133,1373,1618,1734,1854,1925,2000,2069],g500:[1128,1223,1485,1753,1878,2009,2086,2168,2244],r500:[1168,1266,1530,1801,1929,2063,2142,2227,2305],g1000:[1300,1408,1721,2041,2188,2341,2427,2518,2602],r1000:[1367,1480,1796,2121,2272,2430,2520,2616,2704],g1500:[1439,1558,1916,2282,2448,2619,2715,2816,2910],r1500:[1506,1630,1991,2362,2532,2708,2808,2914,3012]}},
+ in:{p1:{child:[326,350,413,476,507,539,560,585,608],g200:[419,450,520,594,633,674,699,735,763],g300:[501,539,636,734,782,833,866,909,945],g500:[696,750,899,1053,1127,1205,1252,1309,1360],r500:[780,840,993,1153,1233,1317,1370,1432,1488],g1000:[1159,1253,1532,1817,1947,2084,2159,2243,2321],r1000:[1199,1296,1577,1865,1998,2138,2215,2302,2382]},
+     p2:{child:[1027,1116,1362,1612,1729,1851,1918,1990,2056],g200:[1131,1228,1496,1770,1898,2031,2107,2188,2262],g300:[1162,1262,1540,1823,1955,2092,2171,2255,2332],g500:[1246,1352,1652,1958,2099,2247,2332,2423,2507],r500:[1286,1395,1697,2006,2150,2301,2388,2482,2568],g1000:[1418,1537,1888,2246,2409,2579,2673,2773,2865],r1000:[1485,1609,1963,2326,2493,2668,2766,2871,2967],g1500:[1557,1687,2083,2487,2669,2857,2961,3071,3173],r1500:[1624,1759,2158,2567,2753,2946,3054,3169,3275]}}};
+/* ═════════ 商品資料 ═════════ */
+const AGES=[
+  {v:'child',l:'未滿15足歲'},
+  {v:'15-17',l:'15～17足歲'},
+  {v:'18-69',l:'18～69足歲'},
+  {v:'70-74',l:'70～74足歲'},
+  {v:'75-79',l:'75～79足歲'}
+];
+const PLAN_NAME={p1:'計畫一（國外旅遊適用）',p2:'計畫二（醫療加值型／申根適用）'};
+const VER_NAME={ex:'不含法定傳染病',in:'含法定傳染病'};
+const VER_TITLE={ex:'海外逍遙版',in:'海外逍遙醫療升級版'};
+const COLS={p1:['child','g200','g300','g500','r500','g1000','r1000'],p2:['child','g200','g300','g500','r500','g1000','r1000','g1500','r1500']};
+
+function amtOptions(age,plan){
+  if(age==='child') return ['child'];
+  if(age==='15-17'||age==='70-74') return [200,300,500];
+  if(age==='75-79') return [200,300];
+  return plan==='p2'?[200,300,500,1000,1500]:[200,300,500,1000];
+}
+function rentalOK(age,amt){return (age==='18-69'||age==='70-74') && amt!=='child' && +amt>=500;}
+function keyOf(g){return g.amt==='child'?'child':(g.rental?'r':'g')+g.amt;}
+function amtLabel(a,plan){return a==='child'?(plan==='p2'?'兒童醫療加值':'兒童國外'):'身故 '+a+' 萬';}
+function colLabel(key,plan){
+  if(key==='child') return plan==='p2'?'兒童醫療加值':'兒童國外';
+  return (key[0]==='r'?'租車 ':'一般 ')+key.slice(1)+'萬';
+}
+
+/* 保障明細：每列依 COLS 順序給值 */
+const W=v=>v===null?'-':v;
+const BEN={
+ p1:{
+  death:['-','200萬','300萬','500萬','500萬','1000萬','1000萬'],
+  med:[30,20,30,50,50,100,100],
+  cancel:['5萬','6萬','6萬','6萬','6萬','10萬','10萬'],
+  flight:['每4小時3千，每次最高6千','每4小時5千，每次最高1萬','每4小時5千，每次最高1萬','每4小時6千，每次最高1.2萬','每4小時6千，每次最高1.2萬','每4小時6千，每次最高1.2萬','每4小時6千，每次最高1.2萬'],
+  bagDelay:['3千/次','6千/次','6千/次','6千/次','6千/次','6千/次','6千/次'],
+  doc:Array(7).fill('3千/次'),
+  liab:Array(7).fill('100萬'),
+  rescue:['150萬','150萬','150萬','150萬','150萬','200萬','200萬'],
+  fire:['-','2萬','2萬','2萬','2萬','2萬','2萬'],
+  theft:['-','2萬','2萬','2萬','2萬','2萬','2萬'],
+  divert:['-','5千/次','5千/次','5千/次','5千/次','5千/次','5千/次'],
+  cardFraud:['-','1萬','1萬','3萬','3萬','3萬','3萬'],
+  cardBuy:['-','1萬','1萬','3萬','3萬','6萬','6萬'],
+  transit:['1千','1千','1千','1千','3千','3千','3千'],
+  food:['5千/次','6千/次','6千/次','6千/次','6千/次','6千/次','6千/次'],
+  phone:['-','1千/次','1千/次','1千/次','1千/次','3千/次','3千/次'],
+  rental:['-','-','-','-','3千','-','3千'],
+  sos:'3萬美元'
+ },
+ p2:{
+  death:['-','200萬','300萬','500萬','500萬','1000萬','1000萬','1500萬','1500萬'],
+  med:Array(9).fill(150),
+  cancel:['6萬','6萬','6萬','6萬','6萬','10萬','10萬','10萬','10萬'],
+  flight:['每4小時5千，每次最高1萬','每4小時5千，每次最高1萬','每4小時5千，每次最高1萬'].concat(Array(6).fill('每4小時6千，每次最高1.2萬')),
+  bagDelay:Array(9).fill('6千/次'),
+  doc:Array(9).fill('3千/次'),
+  liab:Array(9).fill('100萬'),
+  rescue:Array(9).fill('300萬'),
+  fire:['-'].concat(Array(8).fill('3萬')),
+  theft:['-'].concat(Array(8).fill('2萬')),
+  divert:['5千/次'].concat(Array(8).fill('7千/次')),
+  cardFraud:['-'].concat(Array(8).fill('3萬')),
+  cardBuy:['-','3萬','3萬','3萬','3萬','6萬','6萬','6萬','6萬'],
+  transit:Array(9).fill('3千/次'),
+  food:Array(9).fill('6千/次'),
+  phone:['-'].concat(Array(8).fill('3千/次')),
+  rental:['-','-','-','-','3千','-','5千','-','5千'],
+  sos:'6萬美元'
+ }
+};
+function fmtWan(w){return w>=1?(Number.isInteger(w)?w:w.toFixed(1).replace(/\.0$/,''))+'萬':(w*10)+'千';}
+function benefitRows(plan,key,ver){
+  const i=COLS[plan].indexOf(key), b=BEN[plan], m=b.med[i];
+  const ill=ver==='in'?'（含法定傳染病）':'（不含法定傳染病）';
+  return {
+   ta:[
+    ['身故及失能保障',b.death[i],'','death'],
+    ['傷害醫療費用保險',m+'萬','每一事故最高','acc'],
+    ['海外突發疾病・住院醫療',m+'萬','保期內最高'+ill,'ill'],
+    ['海外突發疾病・門診醫療',fmtWan(m*0.02),'住院保額 2%','ill'],
+    ['海外突發疾病・急診醫療',fmtWan(m*0.05),'住院保額 5%','ill'],
+    ['海外突發疾病・返國住院',fmtWan(m*0.05),'住院保額 5%','ill']
+   ],
+   inc:[
+    ['班機延誤（延誤4小時以上）',b.flight[i],'定額累進，保期內限2次','flight'],
+    ['行李延誤（延誤6小時以上）',b.bagDelay[i],'保期內限2次','bagDelay'],
+    ['行李損失',b.bagDelay[i],'保期內限2次','bagLoss'],
+    ['旅行文件損失',b.doc[i],'保期內限2次','doc'],
+    ['旅程取消',b.cancel[i],'實支實付，保期內最高','cancel'],
+    ['旅程更改',b.cancel[i],'實支實付，保期內最高','change']
+   ],
+   etc:[
+    ['個人責任保險',b.liab[i],'保期內最高，自負額2,500元','liab'],
+    ['緊急救援費用保險',b.rescue[i],'保期內最高','rescue'],
+    ['改降非原定機場',b.divert[i],'保期內限2次','divert'],
+    ['水陸公共交通工具延誤',b.transit[i],'延誤4小時以上，限2次','transit'],
+    ['特定票券取消補償',b.transit[i],'限1次','ticket'],
+    ['食品中毒補償',b.food[i],'定額給付','food'],
+    ['行動電話被竊損失',b.phone[i],'保期內限1次','phone'],
+    ['信用卡盜用損失',b.cardFraud[i],'每一事故最高','card'],
+    ['信用卡購物保障',b.cardBuy[i],'每一事故最高','card'],
+    ['居家火災臨時住宿補償',b.fire[i],'定額給付','home'],
+    ['居家竊盜損失補償',b.theft[i],'定額給付','home'],
+    ['海外租車交通事故補償',b.rental[i],'限駕駛人本人，限1次','rental'],
+    ['SOS 海外緊急救援服務',b.sos,'每次事故補償上限','sos']
+   ]
+  };
+}
+
+/* 條款白話說明（摘自 DM） */
+const CLAUSE={
+ death:['身故及失能保障','因意外所致失能或身故時，給付身故保險金／失能保險金。未滿15足歲之被保險人不提供意外身故保障。'],
+ acc:['傷害醫療費用保險','因意外傷害事故所致，就超過全民健保給付部分之實際醫療費用，於保額限度內給付。'],
+ ill:['海外突發疾病醫療健康保險','契約生效前180天以內未曾接受治療之疾病，且須於海外醫療機構接受急診、門診或住院診療者，依約給付。若因同一突發疾病返國後仍需住院，返國後住院之實際醫療費用亦負給付之責。\n※ 不含法定傳染病版本：依傳染病防治法第三條所稱之傳染病，不負給付責任；含法定傳染病版本則承保範圍包含法定傳染病。'],
+ flight:['班機延誤保險（定額給付－累進式）','以乘客身分搭乘之定期航班，較預定出發時間延誤4小時以上，依約給付。每延誤4小時給付一次定額，累進至每次最高額度。保險期間內以給付二次事故為限。\n※ 申請投保時，如中華民國氣象機構已發布海上颱風警報，屬不保事項。'],
+ bagDelay:['行李延誤保險（定額給付）','海外旅行期間內，隨行託運並取得託運行李領取單之個人行李，因公共交通工具業者處理失當，致抵達目的地6小時後仍未領得時，依約給付。保期內限二次。\n※ 返回中華民國境內機場之行李延誤屬不保事項。'],
+ bagLoss:['行李損失保險（定額給付）','海外旅行期間內，因承保事故致置於行李箱等類似容器內之個人物品遭受損失，依約給付。保期內限二次。'],
+ doc:['旅行文件損失保險（定額給付）','海外旅行期間內，本次旅程使用之旅行文件（護照、簽證等）被強盜、搶奪、竊盜或遺失且重新申辦時，依約給付。保期內限二次。'],
+ cancel:['旅程取消保險（實支實付）','預定海外旅程開始前二十日至海外旅行期間開始前，因承保事故必須取消全部旅程，對無法取回之預繳團費、交通、住宿及票券費用負理賠之責。\n※ 投保前已發生之事故、事故早於出發日前二十日以上、或出發後才發生者，不負理賠責任。'],
+ change:['旅程更改保險（實支實付）','海外旅行期間內，因承保事故必須更改原預定旅程所增加之交通或住宿費用，依約理賠。\n※ 扣除退款或等值補償，最高以原預定費用增加20%為限；若無原預繳證明，每日交通及住宿費合計以新臺幣2,000元為上限。'],
+ liab:['個人責任保險','旅行期間因意外致第三人體傷、死亡或財物損失，依法應負賠償責任時，於保額內理賠（每次事故自負額2,500元）。'],
+ rescue:['緊急救援費用保險','因承保事故導致之搜索救助費用（含緊急醫療轉送，如直升機、救護車）、親友前往處理之交通住宿與餐飲、移送費用、安排子女返國、喪葬費用、住院衍生國際電話費與日常用品等，於保額內給付。'],
+ divert:['改降非原定機場費用保險','以乘客身分搭乘之定期航班，起飛後因天氣、機械故障致改降落非原定機場（不包括返回起飛機場），定額給付。保期內限二次。'],
+ transit:['水陸公共交通工具延誤保險（小三通適用）','所搭乘之水陸公共交通工具（不含郵輪）因承保事故（如天氣、工運活動）致較預定出發時間延誤4小時以上，依約給付。同一場站限給付一次，保期內最多兩次。'],
+ ticket:['特定票券取消補償保險','因承保事故致無法於指定日期或時間使用預購之特定活動票券，依約給付。特定票券：指海外舉辦之體育賽事、表演活動、遊樂場或滑雪場等有價票券。'],
+ food:['食品中毒補償保險','保期內經醫師診斷為食品中毒並出具診斷書者，依約定給付。'],
+ phone:['行動電話被竊損失保險','旅行期間行動電話遭竊之損失，於保額內給付，保期內以一次為限。'],
+ card:['信用卡盜用／購物保障','信用卡於旅行期間遭盜用之損失，及以信用卡購買之物品遭竊損失等，於每一事故保額內給付（依保單條款約定）。'],
+ home:['居家火災／竊盜補償','出國期間住家發生火災需臨時住宿，或住家遭竊盜之損失，定額給付補償。'],
+ rental:['海外租車交通事故補償保險（限駕駛人本人）','被保險人本人於海外駕駛向合法業者租賃之汽車發生事故並完成報案者，依約給付。保期內限一次。僅「租車」方案提供。'],
+ sos:['SOS 海外緊急救援服務','緊急醫療轉送（救護車、直升機等）、緊急轉送回國（如安排醫療專機）、遺體骨灰運送回國或當地禮葬。計畫一每次事故補償上限3萬美元、計畫二上限6萬美元；另提供醫療諮詢、旅遊協助、法律協助等多達32項服務。\n服務由國際SOS提供，衍生之相關費用仍須由使用者自行付費。']
+};
+
+const CARDS=[
+ {e:'🩺',t:'可選含傳染病',d:'海外突發疾病<b>兩種版本</b>',m:{h:'海外突發疾病醫療・兩版本可選',lead:'同一張保單，依需求選擇是否承保法定傳染病。',it:[['不含法定傳染病版','保費較省，傳染病防治法第三條所稱傳染病之醫療費用不給付。'],['含法定傳染病版','海外突發疾病承保範圍含法定傳染病（如登革熱、COVID-19、麻疹等），長輩小孩同行更安心。'],['住院／門診／急診／返國住院','住院依保額給付；門診最高2%、急診最高5%、返國後續住院最高5%。','須於海外醫療機構就診，且為投保前180天內未曾接受治療之疾病']]}},
+ {e:'✈️',t:'六大不便險',d:'班機延誤<b>4小時</b>起賠',m:{h:'六大海外旅行不便險',lead:'行程出狀況，定額給付或實支實付。',it:[['① 班機延誤（累進式）','延誤4小時以上，每4小時給付一次，保期內限2次。'],['② 行李延誤','抵達目的地6小時後仍未領得託運行李，定額給付。'],['③ 行李損失','行李箱內個人物品因承保事故損失，定額給付。'],['④ 旅行文件損失','護照、簽證被搶、被偷或遺失需重新申辦，定額給付。'],['⑤ 旅程取消','出發前20日內因承保事故取消全部旅程，實支實付。'],['⑥ 旅程更改','旅途中因承保事故更改行程增加的交通住宿，實支實付。','最高以原預定費用增加20%為限']]}},
+ {e:'🆘',t:'SOS 救援',d:'贈送<b>3～6萬美元</b>救援',m:{h:'SOS 海外緊急救援服務',lead:'投保即享，由國際SOS提供 24 小時服務。',it:[['緊急醫療轉送','救護車、直升機等。'],['緊急轉送回國','如安排醫療專機。'],['遺體骨灰運送回國或當地禮葬',''],['補償上限','計畫一：每次事故3萬美元；計畫二：每次事故6萬美元。'],['醫療費用代墊','旅遊地為日本、韓國、泰國或歐洲申根國家且投保計畫二，可申請醫療費用代墊。'],['如何聯繫','搜尋「富邦產險旅遊小管家」→ 緊急救援服務 → 網路電話一鍵通報。']]}},
+ {e:'🚌',t:'交通延誤',d:'船班也賠・<b>小三通適用</b>',m:{h:'改降・水陸交通延誤',lead:'不只班機，其他交通工具出狀況也有保障。',it:[['改降非原定機場','起飛後因天氣、機械故障改降其他機場，定額給付，保期內限2次。'],['水陸公共交通工具延誤','船、火車等（不含郵輪）延誤4小時以上，定額給付；小三通適用。'],['賠償責任期間自動延長','搭乘之交通工具因故遲延抵達，責任期間自動延長至終止乘客身分為止，最多延長24小時。']]}},
+ {e:'🎫',t:'生活小確幸',d:'票券・食物中毒・手機',m:{h:'旅行綜合保障',lead:'旅途中常見的小意外，也幫你想到了。',it:[['特定票券取消','演唱會、球賽、樂園、滑雪場票券因承保事故無法使用。'],['食品中毒補償','經醫師診斷食品中毒並開立診斷書。'],['行動電話被竊','手機被偷，保期內限1次。'],['信用卡盜用／購物保障','卡片被盜刷、購物品遭竊。'],['居家火災／竊盜','出國期間家裡發生火災或遭竊。']]}},
+ {e:'🚗',t:'租車自駕',d:'租車方案<b>事故補償</b>',m:{h:'海外租車交通事故補償',lead:'自駕族選「租車」方案（限18足歲以上、身故保額500萬以上）。',it:[['適用對象','被保險人本人於海外駕駛向合法業者租賃之汽車。'],['給付條件','發生事故並完成報案，依約給付，保期內限一次。'],['補償金額','計畫一 3千；計畫二 500萬方案 3千、1000萬以上 5千。'],['加碼','租車方案的水陸交通延誤、特定票券取消也較一般方案高。']]}}
+];
+
+/* ═════════ 狀態 ═════════ */
+const S={page:1,plan:'p1',ver:null,dest:'',groups:[],ins:[]};
+let gid=0;
+function newGroup(){return {id:++gid,age:'18-69',amt:500,rental:false,n:1};}
+S.groups.push(newGroup());
+
+const $=s=>document.querySelector(s);
+const NT=n=>'NT$ '+n.toLocaleString('en-US');
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200);}
+
+/* ═════════ 日期 ═════════ */
+function pad(n){return String(n).padStart(2,'0');}
+function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+/* 投保日期鎖定：今天＋往後 3 個工作天不可選，第 4 個工作天起才可出發
+   工作天 = 週一～週五，扣除 HOLIDAYS 內的國定假日（格式 YYYY-MM-DD，可自行增補） */
+const LOCK_WORKDAYS=4;
+const HOLIDAYS=[];
+function isWorkday(d){const w=d.getDay();return w!==0&&w!==6&&!HOLIDAYS.includes(ymd(d));}
+function minStartDate(){
+  const d=new Date();d.setHours(0,0,0,0);let n=0;
+  while(n<LOCK_WORKDAYS){d.setDate(d.getDate()+1);if(isWorkday(d))n++;}
+  return d;
+}
+function initDates(){
+  const hrs=[];for(let h=0;h<24;h++)hrs.push(`<option value="${pad(h)}:00">${pad(h)}:00</option>`);
+  $('#st').innerHTML=hrs.join('');$('#et').innerHTML=hrs.join('');
+  const minD=minStartDate(),minS=ymd(minD);
+  const t=new Date();t.setDate(t.getDate()+7);t.setHours(0,0,0,0);const s=t<minD?minD:t;
+  const e=new Date(s);e.setDate(e.getDate()+5);
+  $('#sd').min=minS;$('#sd').value=ymd(s);$('#ed').value=ymd(e);
+  const nx=new Date(s);nx.setDate(nx.getDate()+1);$('#ed').min=ymd(nx);
+  const wk='日一二三四五六';
+  $('#st').value='08:00';$('#et').value='08:00';
+  $('#st').onchange=()=>{$('#et').value=$('#st').value;refresh();};
+  $('#sd').onchange=()=>{
+    if(!$('#sd').value||$('#sd').value<minS){$('#sd').value=minS;toast('最早可選 '+minS.replace(/-/g,'/')+' 出發');}
+    const n=new Date($('#sd').value+'T00:00');n.setDate(n.getDate()+1);$('#ed').min=ymd(n);
+    refresh();};
+  $('#ed').onchange=refresh;
+}
+function tripDays(){
+  const sd=$('#sd').value,ed=$('#ed').value;if(!sd||!ed)return 0;
+  return Math.round((new Date(ed+'T00:00')-new Date(sd+'T00:00'))/86400000);
+}
+
+/* ═════════ 價格 ═════════ */
+function price(g,ver=S.ver,plan=S.plan){
+  if(!ver)return null;const d=tripDays();if(d<2||d>10)return null;
+  const arr=RATES[ver][plan][keyOf(g)];return arr?arr[d-2]:null;
+}
+function totalOf(ver=S.ver,plan=S.plan){
+  let t=0;for(const g of S.groups){const p=price(g,ver,plan);if(p===null)return null;t+=p*g.n;}return t;
+}
+
+/* ═════════ 第1頁 ═════════ */
+function renderCards(){
+  $('#cards').innerHTML=CARDS.map((c,i)=>`<div class="card" data-i="${i}"><div class="no">${pad(i+1)}</div><div class="t"><span>${c.e}</span>${c.t}</div><div class="d">${c.d}</div><div class="more">看說明 ›</div></div>`).join('');
+  $('#cards').onclick=e=>{const c=e.target.closest('.card');if(!c)return;const m=CARDS[c.dataset.i].m;
+    openModal(m.h,m.lead,m.it.map(x=>`<div class="it"><b>${x[0]}</b>${x[1]||''}${x[2]?`<div class="s">※ ${x[2]}</div>`:''}</div>`).join(''));};
+}
+function openModal(h,lead,html){
+  $('#modal').innerHTML=`<button class="x" onclick="closeModal()">×</button><h3>${h}</h3>${lead?`<p class="lead">${lead}</p>`:''}${html}`;
+  $('#mask').classList.add('on');
+}
+function closeModal(){$('#mask').classList.remove('on');}
+$('#mask').onclick=e=>{if(e.target.id==='mask')closeModal();};
+function showClause(k){const c=CLAUSE[k];openModal(c[0],'',c[1].split('\n').map(p=>`<div class="it">${p}</div>`).join(''));}
+
+/* ═════════ 第2頁 ═════════ */
+const DESTS=['日本','韓國','泰國','越南','新加坡','港澳','中國大陸','美國','申根國家（歐洲）'];
+const SCHENGEN=/申根|歐洲|法國|德國|義大利|西班牙|瑞士|荷蘭|奧地利|捷克|希臘|冰島|葡萄牙|比利時|挪威|瑞典|芬蘭|丹麥|匈牙利|波蘭|克羅埃西亞|斯洛|盧森堡|馬爾他|愛沙尼亞|拉脫維亞|立陶宛|列支敦斯登|摩納哥|聖馬利諾|教廷|梵蒂岡|安道爾|保加利亞|羅馬尼亞|賽普勒斯/;
+const ADVANCE=/日本|韓國|泰國/;
+function renderDest(){
+  $('#destChips').innerHTML=DESTS.map(d=>`<span class="chip${S.dest.split('、').includes(d)?' on':''}" data-d="${d}">${d}</span>`).join('');
+}
+$('#destChips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;
+  let arr=S.dest?S.dest.split('、').filter(Boolean):[];const d=c.dataset.d;
+  arr=arr.includes(d)?arr.filter(x=>x!==d):arr.concat(d);S.dest=arr.join('、');$('#dest').value=S.dest;if(S.dest)$('#dest').classList.remove('bad');
+  if(SCHENGEN.test(d)&&S.plan==='p1'&&arr.includes(d)){S.plan='p2';toast('前往申根國家，已切換為計畫二');}
+  refresh();};
+$('#dest').oninput=e=>{S.dest=e.target.value;if(S.dest.trim())e.target.classList.remove('bad');refresh();};
+function destHint(){
+  const h=[];
+  if(SCHENGEN.test(S.dest)) h.push(S.plan==='p1'?'<span class="warn">⚠ 前往申根國家請選「計畫二」，並記得索取申根英文投保憑證。</span>':'✔ 申根國家適用計畫二，出發前請索取「申根地區醫療旅遊保險英文投保憑證」。');
+  if(ADVANCE.test(S.dest)||SCHENGEN.test(S.dest)) h.push(S.plan==='p2'?'✔ 日本、韓國、泰國、申根國家投保計畫二，可享國際SOS「醫療費用代墊」服務。':'💡 日本、韓國、泰國、申根國家若改選計畫二，可享國際SOS「醫療費用代墊」服務。');
+  if(/港澳|中國大陸|金門|馬祖|小三通/.test(S.dest)) h.push('💡 小三通船班延誤也適用「水陸公共交通工具延誤保險」。');
+  $('#destHint').innerHTML=h.join('<br>');
+}
+function segBind(id,key){
+  $(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;S[key]=b.dataset.v;
+    if(key==='plan')S.groups.forEach(fixGroup);refresh();};
+}
+function fixGroup(g){
+  const o=amtOptions(g.age,S.plan);
+  if(!o.map(String).includes(String(g.amt)))g.amt=o.includes(500)?500:o[o.length-1];
+  if(!rentalOK(g.age,g.amt))g.rental=false;
+}
+function renderGroups(){
+  $('#groups').innerHTML=S.groups.map((g,i)=>{
+    const opts=amtOptions(g.age,S.plan);const ok=rentalOK(g.age,g.amt);const p=price(g);
+    return `<div class="grp" data-id="${g.id}">
+      <div class="gh"><b>組別 ${i+1}</b>${S.groups.length>1?`<button class="del" data-act="del">刪除</button>`:''}</div>
+      <div class="row r3">
+        <div><label class="f">年齡（足歲）</label><select class="in" data-k="age">${AGES.map(a=>`<option value="${a.v}"${a.v===g.age?' selected':''}>${a.l}</option>`).join('')}</select></div>
+        <div><label class="f">保障方案（身故及失能保額）</label><select class="in" data-k="amt">${opts.map(a=>`<option value="${a}"${String(a)===String(g.amt)?' selected':''}>${amtLabel(a,S.plan)}</option>`).join('')}</select></div>
+        <div><label class="f">海外自駕租車</label><label class="chk${ok?'':' dis'}"><input type="checkbox" data-k="rental"${g.rental?' checked':''}${ok?'':' disabled'}>租車方案</label></div>
+      </div>
+      <div class="gprice">${p===null?'<span class="warn">此天數無適用費率，請洽業務</span>':`每人 <b>${NT(p)}</b>`}${ok?'':(g.age==='child'?'':'　<small>（租車方案限18足歲以上、身故500萬以上）</small>')}</div>
+    </div>`;}).join('');
+}
+$('#groups').onchange=e=>{const box=e.target.closest('.grp');const g=S.groups.find(x=>x.id==box.dataset.id);const k=e.target.dataset.k;if(!k)return;
+  if(k==='rental')g.rental=e.target.checked;else if(k==='n')g.n=+e.target.value;else if(k==='amt')g.amt=e.target.value==='child'?'child':+e.target.value;else g[k]=e.target.value;
+  fixGroup(g);refresh();};
+$('#groups').onclick=e=>{if(e.target.dataset.act!=='del')return;const id=e.target.closest('.grp').dataset.id;S.groups=S.groups.filter(g=>g.id!=id);refresh();};
+$('#addGrp').onclick=()=>{S.groups.push(newGroup());refresh();};
+
+/* ═════════ 第3頁 ═════════ */
+function groupDesc(g,i){
+  const a=AGES.find(x=>x.v===g.age).l;
+  return `組別${i+1}（${a}・${g.amt==='child'?colLabel('child',S.plan):'身故'+g.amt+'萬'}${g.rental?'・租車':''}）`;
+}
+function renderQuote(){
+  const d=tripDays();
+  if(d<2||d>10){$('#quoteArea').innerHTML=`<div class="empty">目前天數為 <b>${d<1?'—':d+' 天'}</b>。<br>DM 費率表提供 2～10 天，其他天數請洽業務人員為你報價。</div>`;return;}
+  const tot=totalOf(),other=totalOf(S.ver==='ex'?'in':'ex');
+  const st=$('#st').value;
+  const lines=S.groups.map((g,i)=>`<div class="pl"><span class="k">組別${i+1}　${colLabel(keyOf(g),S.plan)}</span><span class="v">${NT(price(g))}<small> /人</small></span></div>`).join('');
+  const cols=S.groups.map(g=>benefitRows(S.plan,keyOf(g),S.ver));
+  const sec=(title,sub,k)=>`<div class="btab"><h4>${title}<small>${sub}</small></h4><div class="tscroll"><table class="bt" style="min-width:${200+130*S.groups.length}px"><colgroup><col style="width:${S.groups.length===1?50:S.groups.length===2?38:30}%">${S.groups.map(()=>'<col>').join('')}</colgroup><thead><tr><th>保障項目</th>${S.groups.map((g,i)=>`<th>組別${i+1}<br>${colLabel(keyOf(g),S.plan)}</th>`).join('')}</tr></thead><tbody>${
+    cols[0][k].map((r,ri)=>`<tr><td>${r[0]}<span class="qi" onclick="showClause('${r[3]}')">?</span><span class="q" style="font-size:11px;color:var(--muted)">${r[2]}</span></td>${cols.map(c=>`<td class="v">${c[k][ri][1]}</td>`).join('')}</tr>`).join('')
+  }</tbody></table></div></div>`;
+  $('#quoteArea').innerHTML=`
+  <div id="shot">
+    <div class="trip" style="margin-bottom:16px">
+      <div class="ln"><span>📅 ${$('#sd').value.replace(/-/g,'/')} ${st} → ${$('#ed').value.replace(/-/g,'/')} ${st}</span><span>共 <b>${d}</b> 天</span><span>📍 ${S.dest||'未填寫'}</span></div>
+      <div class="gl">${VER_TITLE[S.ver]}（${VER_NAME[S.ver]}）｜${PLAN_NAME[S.plan]}<br>${S.groups.map((g,i)=>`<span style="display:inline-block;margin-right:14px">${groupDesc(g,i)}</span>`).join('')}</div>
+    </div>
+  <div class="qtop">
+    <div class="box">
+      <div class="lb">試算保費（每人單價）・${VER_TITLE[S.ver]}</div>
+      ${lines}
+      <div class="total"><span class="k">合計</span><span class="v">${NT(tot)}</span></div>
+    </div>
+    <div class="acts" data-noshot>
+      <button class="act a1" onclick="shot()">📸 截圖投保內容給業務</button>
+      <button class="act a2" onclick="go(4)">📝 填寫投保資料</button>
+    </div>
+  </div>
+  ${sec('🛡️ 旅行平安保險','單位：新台幣','ta')}
+  ${sec('✈️ 六大海外旅行不便險','單位：新台幣','inc')}
+  ${sec('🎒 旅行綜合保險・SOS救援','單位：新台幣','etc')}
+  <p class="note">※ 點選項目旁「?」可查看給付說明。<br>※ 未滿15足歲之被保險人，本保險契約無提供意外死亡之喪葬費用保險金。<br>※ 試算保費依富邦產險新快樂旅綜+ 115.10 版 DM 費率表，實際保費以富邦產險核保為準。</p>
+  </div>`;
+}
+/* ── 報價 PNG：以 canvas 重新排版，只輸出保費與旅程資訊 ── */
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function drawQuote(){
+  const W=720,P=32,SC=2,SANS="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif",SERIF="'Noto Serif TC','PingFang TC',serif";
+  const C={ink:'#0b2545',ink2:'#13315c',acc:'#1c8fd6',coral:'#e5566f',gold:'#f2b84b',paper:'#f5f8fc',line:'#d9e2ee',text:'#1d2b3a',muted:'#6b7a8c'};
+  const vc=S.ver==='in'?C.coral:C.acc,d=tripDays(),st=$('#st').value;
+  const gs=S.groups.map((g,i)=>({t:`組別${i+1}　${colLabel(keyOf(g),S.plan)}`,s:`${AGES.find(a=>a.v===g.age).l}`,p:price(g),n:g.n}));
+  const info=[['旅遊期間',`${$('#sd').value.replace(/-/g,'/')} ${st}  →  ${$('#ed').value.replace(/-/g,'/')} ${st}`],['保險天數',`共 ${d} 天`],['旅遊地區',S.dest||'未填寫'],['投保計畫',PLAN_NAME[S.plan]]];
+  const HH=150,IH=40+info.length*40,GH=68,PH=70+gs.length*GH+90,H=HH+24+IH+20+PH+64;
+  const cv=document.createElement('canvas');cv.width=W*SC;cv.height=H*SC;const c=cv.getContext('2d');c.scale(SC,SC);
+  const ls=v=>{if('letterSpacing' in c)c.letterSpacing=v;};
+  c.fillStyle=C.paper;c.fillRect(0,0,W,H);
+  // 頂部
+  let g=c.createLinearGradient(0,0,W,HH);g.addColorStop(0,C.ink);g.addColorStop(.7,C.ink2);g.addColorStop(1,'#1b4f86');c.fillStyle=g;c.fillRect(0,0,W,HH);
+  let rg=c.createRadialGradient(W-40,10,0,W-40,10,180);rg.addColorStop(0,'rgba(28,143,214,.45)');rg.addColorStop(1,'rgba(28,143,214,0)');c.fillStyle=rg;c.fillRect(0,0,W,HH);
+  c.textBaseline='alphabetic';c.fillStyle='rgba(255,255,255,.6)';c.font=`500 11px ${SANS}`;ls('3px');c.fillText('FUBON TRAVEL INSURANCE ・ 試算報價單',P,44);ls('0px');
+  c.font=`900 30px ${SERIF}`;let x=P;[['富邦','#fff'],['新快樂旅綜+',C.gold],[' 試算報價','#fff']].forEach(([t,col])=>{c.fillStyle=col;c.fillText(t,x,86);x+=c.measureText(t).width;});
+  const vt=`${VER_TITLE[S.ver]}｜${VER_NAME[S.ver]}`;c.font=`700 14px ${SANS}`;const vw=c.measureText(vt).width+28;
+  rr(c,P,104,vw,28,14);c.fillStyle=vc;c.fill();c.fillStyle='#fff';c.fillText(vt,P+14,123);
+  // 旅程資訊
+  let y=HH+24;rr(c,P,y,W-2*P,IH,16);c.fillStyle='#fff';c.fill();c.strokeStyle=C.line;c.lineWidth=1;c.stroke();
+  info.forEach(([k,v],i)=>{const yy=y+20+i*40;
+    if(i){c.strokeStyle='#edf1f6';c.beginPath();c.moveTo(P+20,yy);c.lineTo(W-P-20,yy);c.stroke();}
+    c.fillStyle=C.muted;c.font=`500 13px ${SANS}`;c.fillText(k,P+22,yy+26);
+    c.fillStyle=C.ink;c.font=`700 16px ${SANS}`;c.fillText(v,P+120,yy+26);
+    if(k==='保險天數'){}});
+  // 保費
+  y+=IH+20;rr(c,P,y,W-2*P,PH,18);c.fillStyle=C.ink;c.fill();
+  c.fillStyle=C.gold;c.font=`700 13px ${SANS}`;ls('2px');c.fillText('試算保費（每人單價）',P+24,y+38);ls('0px');
+  gs.forEach((r,i)=>{const yy=y+56+i*GH;
+    if(i){c.setLineDash([4,4]);c.strokeStyle='rgba(255,255,255,.18)';c.beginPath();c.moveTo(P+24,yy);c.lineTo(W-P-24,yy);c.stroke();c.setLineDash([]);}
+    c.textAlign='left';c.fillStyle='#fff';c.font=`700 17px ${SANS}`;c.fillText(r.t,P+24,yy+30);
+    c.fillStyle='rgba(255,255,255,.6)';c.font=`400 13px ${SANS}`;c.fillText(r.s,P+24,yy+52);
+    c.textAlign='right';
+    c.fillStyle='rgba(255,255,255,.6)';c.font=`400 13px ${SANS}`;const u=' /人';const uw=c.measureText(u).width;c.fillText(u,W-P-24,yy+31);
+    c.fillStyle='#fff';c.font=`900 22px ${SANS}`;c.fillText(r.p===null?'請洽業務':NT(r.p),W-P-24-uw,yy+31);
+    if(r.n>1&&r.p!==null){c.fillStyle='rgba(255,255,255,.6)';c.font=`400 13px ${SANS}`;c.fillText(`小計 ${NT(r.p*r.n)}`,W-P-24,yy+52);}
+    c.textAlign='left';});
+  const ty=y+56+gs.length*GH+8;c.strokeStyle='rgba(255,255,255,.3)';c.beginPath();c.moveTo(P+24,ty);c.lineTo(W-P-24,ty);c.stroke();
+  const tot=totalOf();c.fillStyle='#fff';c.font=`700 17px ${SANS}`;c.fillText('合計',P+24,ty+52);
+  c.textAlign='right';c.fillStyle=C.gold;c.font=`900 36px ${SANS}`;c.fillText(tot===null?'請洽業務':NT(tot),W-P-24,ty+56);c.textAlign='left';
+  // 頁尾
+  const fy=y+PH+30,n=new Date();c.fillStyle=C.muted;c.font=`400 11.5px ${SANS}`;
+  c.fillText('※ 試算結果僅供參考，實際保費與承保內容以富邦產險核保及保單條款為準。',P,fy);
+  c.textAlign='right';c.fillText(`試算日期 ${n.getFullYear()}/${pad(n.getMonth()+1)}/${pad(n.getDate())}`,W-P,fy+18);c.textAlign='left';
+  return cv;
+}
+async function shot(){
+  try{if(document.fonts&&document.fonts.ready)await document.fonts.ready;}catch(e){}
+  const cv=drawQuote();
+  cv.toBlob(async b=>{
+    const name=`富邦旅綜報價_${$('#sd').value}.png`;
+    const f=new File([b],name,{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'富邦旅綜報價'});return;}catch(e){}}
+    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();toast('圖片已下載');
+  },'image/png');
+}
+
+/* ═════════ 第4頁 ═════════ */
+let pid=0;
+function newIns(){return {k:++pid,same:false,name:'',id:'',bd:'',tel:'',rel:'本人',grp:0,bene:'法定繼承人',bn:'',bid:'',bbd:'',brel:'',en:SCHENGEN.test(S.dest),enName:''};}
+S.ins.push(newIns());
+const AP=()=>({name:$('#ap_name').value.trim(),id:$('#ap_id').value.trim().toUpperCase(),bd:$('#ap_bd').value,tel:$('#ap_tel').value.trim()});
+function insView(p){return p.same?Object.assign({},p,AP(),{rel:'本人'}):p;}
+function renderIns(){
+  S.ins.forEach(p=>{if(p.grp>=S.groups.length)p.grp=0;});
+  if(SCHENGEN.test(S.dest)&&!S._enAuto){S.ins.forEach(p=>p.en=true);S._enAuto=true;}
+  const ap=AP(),multi=S.groups.length>1;
+  $('#insList').innerHTML=S.ins.map((p0,i)=>{const p=insView(p0),ro=p0.same?' readonly':'';return `<div class="person" data-k="${p0.k}">
+    <div class="ph"><div class="l">被保險人 ${i+1}${S.ins.length>1?`<button class="delp" data-act="del">刪除</button>`:''}</div>
+      <label class="same${p0.same?' on':''}"><input type="checkbox" data-f="same"${p0.same?' checked':''}>同要保人</label></div>
+    <div class="row r3">
+      <div><label class="f req">姓名</label><input class="in" data-f="name" value="${p.name}"${ro}></div>
+      <div><label class="f req">身分證字號</label><input class="in" data-f="id" maxlength="10" style="text-transform:uppercase" value="${p.id}"${ro}></div>
+      <div><label class="f req">出生日期</label><input type="date" class="in" data-f="bd" value="${p.bd}"${ro}></div>
+      <div><label class="f req">手機</label><input class="in" data-f="tel" inputmode="numeric" maxlength="10" value="${p.tel}"${ro}></div>
+      <div><label class="f">與要保人關係</label><select class="in" data-f="rel"${p0.same?' disabled':''}>${['本人','配偶','子女','父母','其他（同行友人）'].map(r=>`<option${p.rel===r?' selected':''}>${r}</option>`).join('')}</select></div>
+      ${multi?`<div><label class="f">投保組別</label><select class="in" data-f="grp">${S.groups.map((g,gi)=>`<option value="${gi}"${p0.grp===gi?' selected':''}>組別${gi+1}・${colLabel(keyOf(g),S.plan)}</option>`).join('')}</select></div>`:''}
+      <div><label class="f">身故受益人</label><select class="in" data-f="bene">${['法定繼承人','指定受益人'].map(r=>`<option${p0.bene===r?' selected':''}>${r}</option>`).join('')}</select></div>
+    </div>
+    ${p0.bene==='指定受益人'?`<div class="sub"><div class="st">指定受益人資料</div><div class="row r4">
+      <div><label class="f req">姓名</label><input class="in" data-f="bn" value="${p0.bn}"></div>
+      <div><label class="f req">身分證字號</label><input class="in" data-f="bid" maxlength="10" style="text-transform:uppercase" value="${p0.bid}"></div>
+      <div><label class="f req">出生年月日</label><input type="date" class="in" data-f="bbd" value="${p0.bbd}"></div>
+      <div><label class="f req">與被保險人關係</label><select class="in" data-f="brel"><option value="">請選擇</option>${['配偶','父母子女','祖孫','兄弟姐妹'].map(r=>`<option${p0.brel===r?' selected':''}>${r}</option>`).join('')}</select></div></div></div>`:''}
+    <label class="ck2"><input type="checkbox" data-f="en"${p0.en?' checked':''}>需要申根英文投保憑證</label>
+    ${p0.en?`<div class="sub"><label class="f req">護照英文姓名</label><input class="in" data-f="enName" style="text-transform:uppercase" value="${p0.enName}" placeholder="WANG, XIAO-MING"></div>`:''}
+  </div>`;}).join('');
+}
+const findIns=el=>S.ins.find(p=>p.k==el.closest('.person').dataset.k);
+$('#insList').addEventListener('input',e=>{const f=e.target.dataset.f;if(f==='tel')e.target.value=e.target.value.replace(/\D/g,'').slice(0,10);if(!f||e.target.type==='checkbox'||e.target.tagName==='SELECT')return;findIns(e.target)[f]=e.target.value;});
+$('#insList').addEventListener('change',e=>{const f=e.target.dataset.f;if(!f)return;const p=findIns(e.target);
+  if(f==='same'){S.ins.forEach(x=>x.same=false);p.same=e.target.checked;if(p.same)p.rel='本人';renderIns();return;}
+  if(f==='en'){p.en=e.target.checked;renderIns();return;}
+  if(f==='grp'){p.grp=+e.target.value;return;}
+  p[f]=e.target.value;if(f==='bene')renderIns();});
+$('#insList').addEventListener('click',e=>{if(e.target.dataset.act!=='del')return;const p=findIns(e.target);S.ins=S.ins.filter(x=>x!==p);renderIns();});
+$('#addIns').onclick=()=>{const p=newIns();p.rel='配偶';S.ins.push(p);renderIns();};
+$('#apBox').addEventListener('input',()=>{if(S.ins.some(p=>p.same))renderIns();});
+
+function collectFormText(){
+  const v=id=>($(id).value||'').trim();const d=tripDays();const st=$('#st').value;const D=s=>(s||'').replace(/-/g,'/');
+  const L=[];
+  L.push('【富邦新快樂旅綜+ 投保資料】','');
+  L.push('▌ 投保方案',`方案：${VER_TITLE[S.ver]}（海外突發疾病${VER_NAME[S.ver]}）`,`計畫：${PLAN_NAME[S.plan]}`,'');
+  L.push('▌ 旅遊資訊',`旅遊地區：${S.dest||'（未填）'}`,`出發：${D(v('#sd'))} ${st}`,`返回：${D(v('#ed'))} ${st}`,`天數：共 ${d} 天`,'');
+  L.push('▌ 保費試算');
+  S.groups.forEach((g,i)=>{const p=price(g);L.push(`組別${i+1}｜${AGES.find(a=>a.v===g.age).l}｜${colLabel(keyOf(g),S.plan)}｜${p===null?'請洽業務':NT(p)}`);});
+  const t=totalOf();L.push(`合計：${t===null?'請洽業務':NT(t)}`,'');
+  L.push('▌ 要保人',`姓名：${v('#ap_name')}`,`身分證：${v('#ap_id').toUpperCase()}`,`生日：${D(v('#ap_bd'))}`,`手機：${v('#ap_tel')}`,`Email：${v('#ap_mail')}`,`地址：${v('#ap_addr')}`,'');
+  L.push(`▌ 被保險人（共 ${S.ins.length} 位）`);
+  S.ins.forEach((p0,i)=>{const p=insView(p0);
+    L.push(`${i+1}. ${p.name}｜${p.id.toUpperCase()}｜${D(p.bd)}｜手機：${p.tel}｜與要保人關係：${p.rel}${p0.same?'（同要保人）':''}`);
+    if(S.groups.length>1)L.push(`   投保組別：組別${p0.grp+1}・${colLabel(keyOf(S.groups[p0.grp]||S.groups[0]),S.plan)}`);
+    L.push(p0.bene==='指定受益人'?`   身故受益人：指定｜${p0.bn}｜${p0.bid.toUpperCase()}｜${D(p0.bbd)}｜與被保險人關係：${p0.brel}`:'   身故受益人：法定繼承人');
+    L.push(`   申根英文投保憑證：${p0.en?'需要｜英文姓名：'+p0.enName.toUpperCase():'不需要'}`);});
+  return L.join('\n');
+}
+function missing(){
+  const m=[];[['#ap_name','要保人姓名'],['#ap_id','要保人身分證'],['#ap_bd','要保人生日']].forEach(([s,l])=>{if(!$(s).value.trim())m.push(l);});
+  apChecks().forEach(([s,ok,l])=>{if(!ok)m.push(l);});
+  S.ins.forEach((p0,i)=>{const p=insView(p0),n=`被保險人${i+1}`;
+    if(!p.name||!p.id||!p.bd)m.push(n+'基本資料');
+    if(!/^\d{10}$/.test(p.tel||''))m.push(p.tel?n+'手機需為10碼數字':n+'手機');
+    if(p0.bene==='指定受益人'&&(!p0.bn||!p0.bid||!p0.bbd||!p0.brel))m.push(n+'受益人');
+    if(p0.en&&!p0.enName)m.push(n+'英文姓名');});
+  return m;
+}
+async function sendTxt(){
+  const m=missing();markAp(false);if(m.length){toast('請確認：'+m.slice(0,3).join('、')+(m.length>3?'…':''));return;}
+  const name=`富邦旅綜投保資料_${$('#ap_name').value.trim()}.txt`;
+  const f=new File([collectFormText()],name,{type:'text/plain'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'富邦旅綜投保資料'});return;}catch(e){if(e.name==='AbortError')return;}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();toast('已下載，請傳給業務');
+}
+$('#sendTxt').onclick=sendTxt;
+/* 要保人格式檢查：手機10碼數字、Email含@、地址含「號」 */
+function apChecks(){
+  const t=$('#ap_tel').value,m=$('#ap_mail').value.trim(),a=$('#ap_addr').value.trim();
+  return [['#ap_tel',/^\d{10}$/.test(t),t?'手機需為10碼數字':'要保人手機'],
+          ['#ap_mail',/^[^@\s]+@[^@\s]+$/.test(m),m?'Email需含@':'要保人Email'],
+          ['#ap_addr',a.includes('號'),a?'地址需填至「號」':'要保人地址']];
+}
+function markAp(onlyFilled){apChecks().forEach(([s,ok])=>{const el=$(s);el.classList.toggle('bad',!ok&&(!onlyFilled||el.value.trim()!==''));});}
+$('#ap_tel').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,10);});
+['#ap_tel','#ap_mail','#ap_addr'].forEach(s=>{$(s).addEventListener('blur',()=>markAp(true));$(s).addEventListener('input',()=>{if($(s).classList.contains('bad'))markAp(true);});});
+
+/* ═════════ 導覽 ═════════ */
+const NEXT={1:'下一步',2:'查看報價',3:'填寫投保資料',4:'傳送資料'};
+function go(n){
+  if(n>=2&&!S.ver){toast('請先選擇方案：逍遙版 或 醫療升級版');n=1;window.scrollTo({top:0,behavior:'smooth'});if(S.page===1){refresh();return;}}
+  if(n>=3){const d=tripDays();if(d<1){toast('請確認返回日期晚於出發日期');n=2;}}
+  if(n>=3&&S.ver&&!S.dest.trim()){toast('請選擇或輸入旅遊地區');n=2;S._needDest=true;}
+  S.page=n;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p'+n));
+  document.querySelectorAll('#steps button').forEach(b=>b.classList.toggle('on',+b.dataset.p===n));
+  refresh();
+  if(S._needDest){S._needDest=false;$('#dest').classList.add('bad');setTimeout(()=>$('#dest').scrollIntoView({behavior:'smooth',block:'center'}),50);}else window.scrollTo({top:0,behavior:'smooth'});
+}
+$('#steps').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.p);};
+$('#prevBtn').onclick=()=>go(Math.max(1,S.page-1));
+$('#nextBtn').onclick=()=>S.page<4?go(S.page+1):sendTxt();
+
+function refresh(){
+  document.querySelectorAll('#planSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.plan));
+  document.querySelectorAll('#verPick .vc').forEach(b=>b.classList.toggle('on',b.dataset.v===S.ver));
+  if(S.ver){const pb=$('#pickedBox');pb.className='picked'+(S.ver==='in'?' in':'');pb.innerHTML=`<span>已選方案　<b>${VER_TITLE[S.ver]}</b>（${VER_NAME[S.ver]}）</span><button onclick="go(1)">更改</button>`;}
+  S.groups.forEach(fixGroup);
+  const d=tripDays();
+  $('#daysHint').innerHTML=d<1?'<span class="warn">返回日期需晚於出發日期</span>':`保險期間共<span class="daysBadge">${d} 天</span>（以24小時為一日，出發、返回時間需長於來回班機時間）${d<2||d>10?'　<span class="warn">DM 費率提供 2～10 天，此天數請洽業務</span>':''}`;
+  renderDest();destHint();renderGroups();
+  if(S.page===3)renderQuote();
+  if(S.page===4)renderIns();
+  const t=totalOf();
+  $('#navMini').innerHTML=S.page===1?(S.ver?`已選 <b>${VER_TITLE[S.ver]}</b>`:'請先選擇方案'):(t===null?'<b>請洽業務</b>天數超出費率表':`<b>${NT(t)}</b>${d}天<span class="xs-hide">・${VER_TITLE[S.ver]}</span>`);
+  $('#prevBtn').style.visibility=S.page===1?'hidden':'visible';
+  $('#nextBtn').textContent=NEXT[S.page];
+}
+
+function renderPick(){
+  const g={age:'18-69',amt:500,rental:false,n:1},d=5;
+  ['ex','in'].forEach(v=>{$(v==='ex'?'#egEx':'#egIn').innerHTML=`<span>例：計畫一・身故500萬・5天</span><span>每人 <b>${NT(RATES[v].p1.g500[d-2])}</b></span>`;});
+  $('#verPick').onclick=e=>{const b=e.target.closest('.vc');if(!b)return;S.ver=b.dataset.v;refresh();toast('已選擇「'+VER_TITLE[S.ver]+'」');};
+}
+renderPick();renderCards();initDates();segBind('#planSeg','plan');refresh();
+</script></body></html>
